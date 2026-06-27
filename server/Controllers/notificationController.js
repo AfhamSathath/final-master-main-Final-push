@@ -9,6 +9,7 @@ const getUserId = (req) => req.user?.id || req.query.userId || req.params.userId
 
 export const getNotificationsForUser = async (req, res) => {
   try {
+    
     const userId = getUserId(req);
     if (!userId) {
       return res.status(400).json({ message: "userId is required" });
